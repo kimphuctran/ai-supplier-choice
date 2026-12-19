@@ -8,7 +8,18 @@ A dispatch team can buy order data and traffic reports. Either demand surges or 
 
 [Run this lab](https://kimphuctran.github.io/ai-supplier-choice/experiments/distributed-hclm/) · [Download the standalone lab](https://github.com/kimphuctran/ai-supplier-choice/raw/refs/heads/master/experiments/distributed-hclm/index.html) · [Inspect the calculation](model.js) · [Check the examples](model.test.js)
 
+## Related manuscript
+
+*Information-source complementarity and costly verification under model ambiguity*  
+Kim Phuc Tran · **Under review**
+
 [![Best guaranteed net return by price in the interactive lab](preview.webp)](https://kimphuctran.github.io/ai-supplier-choice/experiments/distributed-hclm/)
+
+### Research origins
+
+The statistical foundations date to work on process monitoring and measurement error that began in **2014**. This study considers the value of acquiring two sources together when the team cannot tell which explanation for a delay is right.
+
+The linked experiment draws on the earlier manuscript *Distributed Human-Centered Learning Mechanics identifies when information sources are jointly valuable*. It isolates the choice of which sources to acquire before a team pays for additional verification.
 
 ## A first experiment
 

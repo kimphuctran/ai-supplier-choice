@@ -8,7 +8,16 @@ Six labs use one AI provider. A public programme pays to keep a rival available 
 
 [Run this lab](https://kimphuctran.github.io/ai-supplier-choice/) · [Download the standalone lab](https://github.com/kimphuctran/ai-supplier-choice/raw/refs/heads/master/index.html) · [Inspect the calculation](model.js) · [Check the examples](model.test.js)
 
+## Related manuscript
+
+*Economic agency after automation: Public ownership and the cost of keeping an alternative AI supplier*  
+Kim Phuc Tran · **Under review**
+
 [![Cost of keeping the rival available in the interactive lab](preview.webp)](https://kimphuctran.github.io/ai-supplier-choice/)
+
+### Research origins
+
+A project on responsible purchasing in the clothing industry began in **2020**. This study takes a procurement question into the market for AI services. What is a credible alternative worth when the buyer stays with the same supplier?
 
 ## A first experiment
 
@@ -62,6 +71,7 @@ The standalone page embeds the same calculation as `model.js`. After editing the
 
 ## Related experiments in this repository
 
-- [Distributed HCLM and information value](https://kimphuctran.github.io/ai-supplier-choice/experiments/distributed-hclm/) · When should a team fund two data sources it would reject separately? [Source and assumptions](experiments/distributed-hclm/)
+- [Distributed HCLM and information value](https://kimphuctran.github.io/ai-supplier-choice/experiments/distributed-hclm/) · When should a team fund two data sources it would reject separately? [Source and assumptions](https://github.com/kimphuctran/ai-supplier-choice/tree/master/experiments/distributed-hclm)  
+  Related manuscript · [*Information-source complementarity and costly verification under model ambiguity*](https://github.com/kimphuctran/ai-supplier-choice/tree/master/experiments/distributed-hclm#related-manuscript)
 
 [Browse all 17 interactive research labs](https://kimphuctran.github.io/public-investment-lab/experiments/)
