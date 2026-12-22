@@ -76,10 +76,22 @@ td,th{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line)}
 @media(max-width:940px){.grid{grid-template-columns:275px minmax(0,1fr);gap:12px}.panel{padding:17px}.card{padding:12px}.cards{gap:6px}}
 @media(max-width:790px){.grid{display:block}.controls{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.control{padding:10px 0}.control:nth-child(3){border:none}#try{margin:12px 0}.tools .tag{display:none}.buttons{gap:5px}button{padding:9px 11px}.toolbar{margin-top:16px}.tools{gap:10px}}
 @media(max-width:540px){.wrap{width:93%}.panel{padding:15px}.brand{font-size:14px;gap:9px}.brand small{font-size:10px}.brand svg{height:32px;width:32px}.tools a:first-of-type{display:none}main{padding-top:18px}.controls{column-gap:16px}.control .row:first-child{display:block}.control output{padding:0;display:block;text-align:left}.control{font-size:12px}.card small{font-size:11px}.card strong{font-size:12px;line-height:1.2;display:block}.cards{gap:5px}.card{padding:10px}.card b{font-size:19px}.charthead{display:block}.conclusion{padding:16px}#scenario{font-size:14px}.buttons button{font-size:12px;padding:8px}#try{font-size:13px}.control input{margin-top:2px}}
+
+#lab-language{border-radius:8px;background:#fff;color:#143447;border:1px solid #aac5cf;padding:8px 10px;font:600 14px/1.35 system-ui,sans-serif;cursor:pointer}
+#lab-language:focus-visible{outline:3px solid #f5b04a;outline-offset:3px}
+
+nav,footer{flex-wrap:wrap}
+.brand,.legend span,.control,.card,.panel,aside,.grid>*{min-width:0}
+.card,.control,.legend,#tip,#formula,button,h1,h2,.kicker{overflow-wrap:anywhere;hyphens:auto}
+.control output{flex-shrink:0;max-width:48%}
+.control input{min-width:0}
+.legend i{flex:none}
+@media(max-width:940px){.tools{gap:12px}.tools .tag{display:none}.control .row:first-child{flex-wrap:wrap}.control output{max-width:none;padding-left:0}}
+@media(max-width:620px){nav{gap:10px}.tools{justify-content:space-between;width:100%}.tools a:first-of-type{display:inline}.tools{gap:6px}.cards{grid-template-columns:1fr}.card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px}.card small{grid-column:1}.card b{grid-column:2;grid-row:1/3;max-width:42vw;text-align:right}.control output{max-width:none}footer{gap:10px}}
 </style>
 </head>
 <body>
-<header><nav class="wrap"><div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="1" y="1" width="40" height="40" rx="12" fill="#204860"/><path d="M7 29L15 17L23 24L34 11M7 35H35" stroke="#90ecd6" stroke-width="2.4" fill="none"/><circle cx="23" cy="24" r="3" fill="white"/><circle cx="34" cy="11" r="3" fill="#90ecd6"/></svg><div>Kim Phuc Tran<small>ENSAIT · Université de Lille · GEMTEX</small></div></div><div class="tools"><span class="tag">RESEARCH LAB</span><a href="https://sites.google.com/view/kim-phuc-tran#h.sgnovtza0enc">All projects ↗</a><a href="https://github.com/kimphuctran/ai-supplier-choice">GitHub ↗</a></div></nav></header>
+<header><nav class="wrap"><div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="1" y="1" width="40" height="40" rx="12" fill="#204860"/><path d="M7 29L15 17L23 24L34 11M7 35H35" stroke="#90ecd6" stroke-width="2.4" fill="none"/><circle cx="23" cy="24" r="3" fill="white"/><circle cx="34" cy="11" r="3" fill="#90ecd6"/></svg><div>Kim Phuc Tran<small>ENSAIT · Université de Lille · GEMTEX</small></div></div><div class="tools"><select id="lab-language" aria-label="Language"><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option><option lang="vi" value="vi">Tiếng Việt</option><option lang="nl" value="nl">Nederlands</option></select><span class="tag">RESEARCH LAB</span><a href="https://sites.google.com/view/kim-phuc-tran#h.sgnovtza0enc">All projects ↗</a><a href="https://github.com/kimphuctran/ai-supplier-choice">GitHub ↗</a></div></nav></header>
 <main class="wrap">
 <div class="kicker" id="area"></div><h1 id="question"></h1><p id="scenario"></p>
 <div class="toolbar"><div class="buttons" id="presets" role="group" aria-label="Scenarios"></div><div class="buttons"><button id="pin" class="strong">Pin comparison</button><button id="csv">Export CSV ↓</button><button id="json">Save JSON ↓</button></div></div>
@@ -169,14 +181,119 @@ if(typeof module!=='undefined')module.exports=model;
 
 </script>
 <script>
-(()=>{
+((base)=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const fmt=x=>typeof x==='number'?x!==0&&Math.abs(x)<0.001?x.toExponential(2):x.toLocaleString('en-GB',{maximumFractionDigits:4}):String(x);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const languages=['en','fr','vi','nl'], storageKey='kpt-lab-language';
+const picker=document.getElementById('lab-language');
+const requested=new URLSearchParams(location.search).get('lang');
+let preferred;
+try{preferred=localStorage.getItem(storageKey)}catch{}
+let lang=[requested,preferred,'en'].find(code=>languages.includes(code));
+function applyLanguage(code){
+ lang=code;
+ document.documentElement.lang=lang;
+ picker.value=lang;
+ picker.setAttribute('aria-label',t('Language'));
+ try{localStorage.setItem(storageKey,lang)}catch{}
+}
+picker.onchange=()=>{
+ const next=picker.value;
+ try{const u=new URL(location.href);u.searchParams.set('lang',next);history.replaceState(history.state,'',u)}catch{}
+ renderLanguage(next);
+};
+const fmt=x=>typeof x==='number'?x!==0&&Math.abs(x)<0.001?x.toExponential(2):x.toLocaleString(({en:'en-GB',fr:'fr-FR',vi:'vi-VN',nl:'nl-NL'})[lang],{maximumFractionDigits:4}):String(x);
 const withUnit=(x,u)=>fmt(x)+(u==='%'?u:u?' '+u:'');
 const colours=['var(--a)','var(--b)','var(--c)'];
-let vals=model.controls.map(c=>c[5]),last,pinned;
+// Display strings are kept separate from the model and its numeric arrays.
+// Each entry gives the French, Vietnamese and Dutch versions, in that order.
+const translations={
+ "Language":["Langue","Ngôn ngữ","Taal"],
+ "RESEARCH LAB":["LABO DE RECHERCHE","PHÒNG NGHIÊN CỨU","ONDERZOEKSLAB"],
+ "Research authors":["Auteurs de l’étude","Tác giả nghiên cứu","Onderzoekers"],
+ "All projects ↗":["Tous les projets ↗","Tất cả dự án ↗","Alle projecten ↗"],
+ "Scenarios":["Scénarios","Kịch bản","Scenario’s"],
+ "Pin comparison":["Épingler pour comparer","Ghim để so sánh","Vastzetten om te vergelijken"],
+ "Clear comparison":["Effacer la comparaison","Bỏ so sánh","Vergelijking wissen"],
+ "Saved → current":["Enregistré → actuel","Đã lưu → hiện tại","Opgeslagen → huidig"],
+ "Export CSV ↓":["Exporter en CSV ↓","Xuất CSV ↓","CSV exporteren ↓"],
+ "Save JSON ↓":["Enregistrer en JSON ↓","Lưu JSON ↓","JSON opslaan ↓"],
+ "Assumptions":["Hypothèses","Giả định","Aannames"],
+ "↺ Reset":["↺ Réinitialiser","↺ Đặt lại","↺ Herstellen"],
+ "Try this":["À vous de jouer","Hãy thử","Probeer dit"],
+ "Model, assumptions and limits":["Modèle, hypothèses et limites","Mô hình, giả định và giới hạn","Model, aannames en beperkingen"],
+ "View numerical results":["Afficher les résultats chiffrés","Xem kết quả dạng số","Numerieke resultaten bekijken"],
+ "Illustrative simulation · Synthetic inputs · Runs locally in your browser":["Simulation illustrative · Données synthétiques · Calcul dans votre navigateur","Mô phỏng minh họa · Dữ liệu giả lập · Chạy cục bộ trên trình duyệt","Illustratieve simulatie · Synthetische gegevens · Draait lokaal in uw browser"],
+ "Inspect the model ↗":["Voir le modèle ↗","Xem mô hình ↗","Model bekijken ↗"],
+ "The cost of a second AI supplier":["Le coût d’un second fournisseur d’IA","Chi phí duy trì nhà cung cấp AI thứ hai","De kosten van een tweede AI-leverancier"],
+ "Public ownership":["Participation publique au capital","Sở hữu nhà nước","Overheidsbelang"],
+ "Who pays when a second supplier improves the terms of renewal?":["Qui paie quand un second fournisseur améliore les conditions de renouvellement ?","Ai trả chi phí khi nhà cung cấp thứ hai giúp cải thiện điều khoản gia hạn?","Wie betaalt als een tweede leverancier betere verlengingsvoorwaarden oplevert?"],
+ "Six labs use one AI provider. A public programme pays to keep a rival available and helps the labs prepare to switch. A credible offer can lower the renewal price even if nobody moves.":["Six laboratoires ont le même fournisseur d’IA. Un programme public finance le maintien d’un concurrent et aide les laboratoires à préparer la transition. Une offre crédible peut faire baisser le prix du renouvellement même si personne ne change de fournisseur.","Sáu phòng thí nghiệm dùng chung một nhà cung cấp AI. Một chương trình công chi tiền để duy trì nhà cung cấp cạnh tranh và hỗ trợ các phòng chuẩn bị chuyển đổi. Một lời chào giá đáng tin cậy có thể làm giảm giá gia hạn dù không ai chuyển.","Zes labs gebruiken dezelfde AI-leverancier. Een overheidsprogramma houdt een concurrent beschikbaar en helpt de labs een overstap voor te bereiden. Een geloofwaardig aanbod kan de verlengingsprijs verlagen, ook als niemand overstapt."],
+ "Economic agency after automation. This example examines how switching costs affect bargaining and how public ownership links a supplier’s price concessions to the budget for maintaining an alternative.":["Capacité d’action économique après l’automatisation. L’exercice étudie l’effet des coûts de transition sur la négociation et le lien, via l’actionnariat public, entre les remises du fournisseur et le budget nécessaire au maintien d’une autre offre.","Quyền tự chủ kinh tế sau tự động hóa. Bài tập xem xét tác động của chi phí chuyển đổi lên đàm phán và cách phần vốn nhà nước gắn mức giảm giá của nhà cung cấp với ngân sách duy trì phương án thay thế.","Economische handelingsruimte na automatisering. Dit voorbeeld laat zien hoe overstapkosten de onderhandelingen beïnvloeden en hoe een overheidsbelang de prijskortingen van de leverancier koppelt aan het budget om een alternatief beschikbaar te houden."],
+ "Switching cost per lab":["Coût de transition par labo","Chi phí chuyển đổi mỗi phòng","Overstapkosten per lab"],
+ "€k":["k€","nghìn €","dzd. €"],
+ "Cost covered":["Part prise en charge","Tỷ lệ được hỗ trợ","Vergoed aandeel"],
+ "Public equity share":["Part du capital public","Tỷ lệ vốn nhà nước","Aandelenbelang overheid"],
+ "Public budget":["Budget public","Ngân sách nhà nước","Overheidsbudget"],
+ "Public shareholder":["État actionnaire","Nhà nước là cổ đông","Overheid als aandeelhouder"],
+ "Tax receipts only":["Recettes fiscales seules","Chỉ thu thuế","Alleen belastingen"],
+ "High moving costs":["Transition coûteuse","Chi phí chuyển đổi cao","Hoge overstapkosten"],
+ "Cost of keeping the rival available":["Coût du maintien d’un concurrent","Chi phí duy trì nhà cung cấp cạnh tranh","Kosten om de concurrent beschikbaar te houden"],
+ "Switching cost covered (%)":["Frais de transition couverts (%)","Chi phí chuyển đổi được hỗ trợ (%)","Vergoede overstapkosten (%)"],
+ "uᵢ(g) = max(20, vᵢ − c(1 − g))   •   Cost = 12 + 6cg + (0.2 + 0.8s) × ½ Σᵢ [uᵢ(g) − uᵢ(0)]":["uᵢ(g) = max(20, vᵢ − c(1 − g))   •   Coût = 12 + 6cg + (0.2 + 0.8s) × ½ Σᵢ [uᵢ(g) − uᵢ(0)]","uᵢ(g) = max(20, vᵢ − c(1 − g))   •   Chi phí = 12 + 6cg + (0.2 + 0.8s) × ½ Σᵢ [uᵢ(g) − uᵢ(0)]","uᵢ(g) = max(20, vᵢ − c(1 − g))   •   Kosten = 12 + 6cg + (0.2 + 0.8s) × ½ Σᵢ [uᵢ(g) − uᵢ(0)]"],
+ "All values are in thousands of euros for one renewal. Each lab can secure 20 independently. Rival offers v are 32, 44, 55, 68, 76 and 88 before switching cost c. Each incumbent contract creates 100. The lab and incumbent split the surplus above the best alternative equally, so every lab stays.":["Les montants sont en milliers d’euros pour un renouvellement. Chaque labo peut obtenir 20 par ses propres moyens. Les offres concurrentes v valent 32, 44, 55, 68, 76 et 88 avant le coût de transition c. Chaque contrat en cours crée 100. Le labo et son fournisseur se partagent à parts égales le surplus par rapport à la meilleure alternative. Tous les labos restent.","Các giá trị tính bằng nghìn euro cho một lần gia hạn. Mỗi phòng có thể tự đảm bảo mức 20. Giá trị các đề nghị cạnh tranh v là 32, 44, 55, 68, 76 và 88 trước chi phí chuyển đổi c. Mỗi hợp đồng hiện tại tạo ra 100. Phòng thí nghiệm và nhà cung cấp hiện tại chia đôi phần thặng dư so với phương án thay thế tốt nhất nên cả sáu phòng đều ở lại.","Alle bedragen zijn in duizenden euro’s per verlenging. Elk lab kan zelfstandig 20 behalen. De concurrerende aanbiedingen v bedragen 32, 44, 55, 68, 76 en 88 vóór overstapkosten c. Elk bestaand contract levert 100 op. Het lab en de huidige leverancier delen het surplus boven het beste alternatief gelijk. Alle labs blijven."],
+ "The rival is already available at renewal. Keeping it available costs 12 plus preparation grants covering fraction g of c for all six labs. Lost public receipts compare the new terms with zero grants. The treasury taxes profits at 20% and receives equity share s of the remainder. This illustrative calculation holds offers fixed and measures the fiscal bill. A welfare assessment would need additional evidence.":["Le concurrent est déjà disponible au renouvellement. Son maintien coûte 12, plus des aides couvrant une fraction g de c pour les six labos. Les pertes de recettes se mesurent par rapport à l’absence d’aides. L’État prélève 20 % des bénéfices puis perçoit sa part s du solde. Ce calcul illustratif fixe les offres et mesure le coût budgétaire. Évaluer le bien-être collectif exigerait d’autres données.","Khi gia hạn đã có sẵn nhà cung cấp cạnh tranh. Chi phí duy trì là 12 cộng trợ cấp chuẩn bị bằng tỷ lệ g của c cho cả sáu phòng. Khoản hụt thu tính so với trường hợp không trợ cấp. Nhà nước thu thuế 20% lợi nhuận và nhận phần s của số còn lại theo tỷ lệ sở hữu. Phép tính minh họa giữ nguyên các đề nghị và đo chi phí ngân sách. Muốn đánh giá phúc lợi xã hội cần thêm dữ liệu.","De concurrent is bij verlenging al beschikbaar. Dat kost 12 plus subsidies ter voorbereiding die voor alle zes labs een fractie g van c vergoeden. Het inkomstenverlies wordt gemeten ten opzichte van de situatie zonder subsidie. De overheid heft 20% winstbelasting en ontvangt aandeel s van het restant. De berekening houdt de aanbiedingen constant en meet de begrotingskosten. Een welvaartsanalyse vereist meer gegevens."],
+ "Compare the first two presets. Why do the labs get identical price cuts while the programme fits only one budget? Then find the highest affordable coverage in each case.":["Comparez les deux premiers scénarios. Pourquoi les mêmes remises respectent-elles le budget dans un seul cas ? Trouvez ensuite la couverture maximale finançable pour chacun.","So sánh hai kịch bản đầu. Vì sao các phòng được giảm giá như nhau nhưng chỉ một kịch bản đủ ngân sách? Tìm mức hỗ trợ cao nhất trong từng trường hợp.","Vergelijk de eerste twee scenario’s. Waarom krijgen de labs dezelfde korting terwijl het programma maar in één budget past? Zoek voor beide de hoogste betaalbare vergoeding."],
+ "Direct spending":["Dépenses directes","Chi trực tiếp","Directe uitgaven"],
+ "€#k":["# k€","# nghìn €","€ # dzd."],
+ "Reservation and preparation grants":["Réservation et aides à la transition","Phí giữ chỗ và hỗ trợ chuẩn bị","Reservering en voorbereidingssubsidies"],
+ "Lost receipts":["Manque à gagner","Hụt thu","Gederfde inkomsten"],
+ "Tax and dividend reduction":["Baisse des impôts et dividendes perçus","Giảm thu thuế và cổ tức","Minder belasting en dividend"],
+ "Fiscal cost":["Coût budgétaire","Chi phí ngân sách","Begrotingskosten"],
+ "Combined cost at #% coverage":["Coût total pour # % de couverture","Tổng chi phí khi hỗ trợ #%","Totale kosten bij #% vergoeding"],
+ "Budget":["Budget","Ngân sách","Budget"],
+ "Lost receipts put the programme over budget":["Les pertes de recettes font dépasser le budget","Khoản hụt thu khiến chương trình vượt ngân sách","Door het inkomstenverlies wordt het budget overschreden"],
+ "The budget covers both costs":["Le budget couvre les deux coûts","Ngân sách đủ cho cả hai khoản","Het budget dekt beide kosten"],
+ "Direct spending alone exceeds the budget":["Les seules dépenses directes dépassent le budget","Riêng chi trực tiếp đã vượt ngân sách","Alleen de directe uitgaven overschrijden al het budget"],
+ "Renewal prices fall by €#k in total with no departures. The budget has a €#k shortfall. Highest affordable slider setting is #%.":["Sans aucun départ, le prix total des renouvellements baisse de # k€. Il manque # k€. La couverture maximale finançable avec le curseur est de # %.","Không phòng nào chuyển, tổng giá gia hạn giảm # nghìn €. Ngân sách thiếu # nghìn €. Mức hỗ trợ cao nhất có thể chọn là #%.","Zonder overstappers daalt de totale verlengingsprijs met € # duizend. Het tekort is € # duizend. De hoogste betaalbare stand is #%."],
+ "Renewal prices fall by €#k in total with no departures. The budget has €#k left. Highest affordable slider setting is #%.":["Sans aucun départ, le prix total des renouvellements baisse de # k€. Il reste # k€. La couverture maximale finançable avec le curseur est de # %.","Không phòng nào chuyển, tổng giá gia hạn giảm # nghìn €. Ngân sách còn # nghìn €. Mức hỗ trợ cao nhất có thể chọn là #%.","Zonder overstappers daalt de totale verlengingsprijs met € # duizend. Er blijft € # duizend over. De hoogste betaalbare stand is #%."],
+ "Renewal prices fall by €#k in total with no departures. The budget has a €#k shortfall. Even the reservation fee exceeds the budget.":["Sans aucun départ, le prix total des renouvellements baisse de # k€. Il manque # k€. La réservation seule dépasse déjà le budget.","Không phòng nào chuyển, tổng giá gia hạn giảm # nghìn €. Ngân sách thiếu # nghìn €. Riêng phí giữ chỗ đã vượt ngân sách.","Zonder overstappers daalt de totale verlengingsprijs met € # duizend. Het tekort is € # duizend. Zelfs de reserveringskosten overschrijden het budget."]
+};
+function t(value){
+ if(lang==='en'||typeof value!=='string')return value;
+ const slot=languages.indexOf(lang)-1;
+ if(Object.hasOwn(translations,value))return translations[value][slot];
+ const numbers=[];
+ const key=value.replace(/[−-]?\d+(?:\.\d+)?/g,n=>{numbers.push(n.replace('.',','));return '#'});
+ if(!Object.hasOwn(translations,key))return /[A-Za-z]/.test(value)?value:value.replace(/(\d)\.(?=\d)/g,'$1,');
+ let i=0;
+ return translations[key][slot].replace(/#/g,()=>numbers[i++]);
+}
+function translatedModel(){
+ const m={...base};
+ for(const k of ['area','title','question','description','reference','chart','formula','exercise','x','y'])m[k]=t(base[k]);
+ m.notes=base.notes.map(t);
+ m.controls=base.controls.map(([name,unit,...range])=>[t(name),t(unit),...range]);
+ m.presets=base.presets.map(([name,values])=>[t(name),values]);
+ m.run=values=>{
+  const r=base.run(values);
+  return {...r,metrics:r.metrics.map(row=>row.map(t)),lines:r.lines.map(([name,series])=>[t(name),series]),verdict:t(r.verdict),detail:t(r.detail)};
+ };
+ return m;
+}
+const labels=[...document.querySelectorAll('.tools .tag, .tools a:first-of-type, #csv, #json, aside h2, #reset, #try .kicker, details summary, footer span, footer a, .brand small')].map(el=>[el,el.textContent]);
+const credit=document.title.slice(document.title.indexOf(' · '));
+let vals=base.controls.map(c=>c[5]),last,pinned,model;
+function renderLanguage(code){
+ applyLanguage(code);
+ model=translatedModel();
+ document.title=model.title+credit;
+ document.querySelector('meta[name=description]').content=model.question;
+ for(const [el,label] of labels)el.textContent=t(label);
+ $('presets').setAttribute('aria-label',t('Scenarios'));
+ if(pinned)pinned=record(pinned.inputs.map(x=>x.value));
+
 for(const k of ['area','question','chart','formula','exercise','reference'])$(k).textContent=model[k];
 $('area').textContent=model.area+'   /   '+model.title;
 $('unit').textContent=model.y;$('scenario').textContent=model.description;
@@ -184,6 +301,10 @@ $('notes').innerHTML=model.notes.map(s=>'<p>'+esc(s)+'</p>').join('');
 $('sliders').innerHTML=model.controls.map(([name,u,min,max,step,v],i)=>
 '<label class="control"><span class="row"><span>'+esc(name)+'</span><output id="v'+i+'" for="c'+i+'"></output></span><input id="c'+i+'" aria-label="'+esc(name)+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"><span class="row ends"><span>'+fmt(min)+'</span><span>'+fmt(max)+'</span></span></label>').join('');
 $('presets').innerHTML=model.presets.map(([n],i)=>'<button data-preset="'+i+'">'+esc(n)+'</button>').join('');
+model.controls.forEach((c,i)=>$('c'+i).oninput=e=>{vals[i]=Number(e.target.value);refresh()});
+document.querySelectorAll('[data-preset]').forEach((el,i)=>el.onclick=()=>{vals=model.presets[i][1].slice();refresh()});
+refresh();
+}
 function graph({labels,lines}){
  const plot=$('plot'),W=Math.max(248,Math.floor(plot.clientWidth)),H=W<470?228:252;
  const all=lines.flatMap(a=>a[1]),min=Math.min(...all),max=Math.max(...all),range=(max-min)||Math.abs(max)||1;
@@ -199,7 +320,7 @@ function graph({labels,lines}){
  for(const t of ticks)svg+='<path d="M'+L+' '+Y(t)+'H'+R+'" stroke="'+(t===0?'#99acb7':'#dce5eb')+'"/>'+txt(L-9,Y(t)+4,fmt(t),'end');
  const n=Math.max(1,Math.min(labels.length-1,Math.floor((R-L)/Math.max(58,...labels.map(x=>fmt(x).length*8+9)))));
  for(let i=0;i<=n;i++){let j=Math.round(i*(labels.length-1)/n);svg+=txt(X(j),B+19,fmt(labels[j]))}
- svg+=txt((L+R)/2,H-3,model.x);
+ svg+=txt(W/2,H-3,model.x);
  lines.forEach(([_,ys],j)=>{
  const path=ys.map((y,i)=>(i?'L':'M')+X(i).toFixed(2)+' '+Y(y).toFixed(2)).join('');
  svg+='<path d="'+path+'" stroke="'+colours[j]+'" stroke-width="2.7" fill="none" stroke-linejoin="round" stroke-dasharray="'+['none','8 4','3 4'][j]+'"/>';
@@ -207,6 +328,8 @@ function graph({labels,lines}){
  });
  svg+='<path id="pointer" stroke="#778f9d" stroke-dasharray="3 3" fill="none"/></svg>';
  plot.innerHTML=svg+'<div id="tip" hidden></div>';
+ const axis=plot.querySelector('text:last-of-type');
+ if(axis&&axis.getComputedTextLength()>W-10){axis.setAttribute('textLength',W-10);axis.setAttribute('lengthAdjust','spacingAndGlyphs')}
  $('legend').innerHTML=lines.map(([s],i)=>'<span><i style="border-color:'+colours[i]+';border-bottom-style:'+['solid','dashed','dotted'][i]+'"></i>'+esc(s)+'</span>').join('');
  plot.onpointermove=e=>{
  const x=(e.clientX-plot.getBoundingClientRect().left)*W/plot.clientWidth,i=Math.round(Math.max(0,Math.min(1,(x-L)/(R-L)))*(labels.length-1));
@@ -217,25 +340,23 @@ function graph({labels,lines}){
  plot.onpointerleave=()=>{$('tip').hidden=true;$('pointer').removeAttribute('d')};
 }
 function rows(r){return [[model.x,...r.lines.map(x=>x[0])],...r.labels.map((v,i)=>[v,...r.lines.map(x=>x[1][i])])]}
-function record(){return {inputs:model.controls.map((c,i)=>({name:c[0],value:vals[i],unit:c[1]})),result:last}}
+function record(values=vals){return {inputs:model.controls.map((c,i)=>({name:c[0],value:values[i],unit:c[1]})),result:model.run(values.slice())}}
 function refresh(){
  last=model.run(vals.slice());
  model.controls.forEach((c,i)=>{$('v'+i).textContent=withUnit(vals[i],c[1]);$('c'+i).value=vals[i]});
  document.querySelectorAll('[data-preset]').forEach((el,i)=>el.setAttribute('aria-pressed',String(model.presets[i][1].every((v,k)=>v===vals[k]))));
  $('metrics').innerHTML=last.metrics.map(([s,n,t])=>'<div class="card"><strong>'+esc(s)+'</strong><b>'+esc(n)+'</b><small>'+esc(t)+'</small></div>').join('');
  for(const k of ['verdict','detail'])$(k).textContent=last[k];
- $('pinned').hidden=!pinned;$('pin').textContent=pinned?'Clear comparison':'Pin comparison';
- if(pinned)$('pinned').innerHTML='<b>Saved → current</b> &nbsp; '+last.metrics.map(([n,v],i)=>esc(n)+' '+esc(pinned.result.metrics[i][1])+' → '+esc(v)).join(' &nbsp; · &nbsp; ')+'<div>'+pinned.inputs.map(({name,value,unit},i)=>esc(name)+' '+withUnit(value,unit)+(value===vals[i]?'':' → '+withUnit(vals[i],unit))).join(' &nbsp; · &nbsp; ')+'</div>';
+ $('pinned').hidden=!pinned;$('pin').textContent=t(pinned?'Clear comparison':'Pin comparison');
+ if(pinned)$('pinned').innerHTML='<b>'+t('Saved → current')+'</b> &nbsp; '+last.metrics.map(([n,v],i)=>esc(n)+' '+esc(pinned.result.metrics[i][1])+' → '+esc(v)).join(' &nbsp; · &nbsp; ')+'<div>'+pinned.inputs.map(({name,value,unit},i)=>esc(name)+' '+withUnit(value,unit)+(value===vals[i]?'':' → '+withUnit(vals[i],unit))).join(' &nbsp; · &nbsp; ')+'</div>';
  $('data').innerHTML='<table>'+rows(last).map((row,i)=>'<tr>'+row.map(x=>i?'<td>'+fmt(x)+'</td>':'<th>'+esc(x)+'</th>').join('')+'</tr>').join('')+'</table>';
  graph(last);
 }
-model.controls.forEach((c,i)=>$('c'+i).oninput=e=>{vals[i]=Number(e.target.value);refresh()});
-document.querySelectorAll('[data-preset]').forEach((el,i)=>el.onclick=()=>{vals=model.presets[i][1].slice();refresh()});
 $('reset').onclick=()=>{pinned=null;vals=model.controls.map(c=>c[5]);refresh()};
 $('pin').onclick=()=>{pinned=pinned?null:record();refresh()};
 function save(data,ext,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.download='ai-supplier-choice.'+ext;a.href=u;a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)}
 $('csv').onclick=()=>save(rows(last).map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n'),'csv','text/csv');
 $('json').onclick=()=>save(JSON.stringify({model:model.title,simulation:true,version:1,formula:model.formula,assumptions:model.notes,pinned:pinned||null,current:record()},null,2),'json','application/json');
-window.addEventListener('resize',()=>graph(last));refresh();
-})();
+window.addEventListener('resize',()=>graph(last));renderLanguage(lang);
+})(model);
 </script></body></html>
