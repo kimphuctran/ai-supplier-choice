@@ -88,12 +88,52 @@ nav,footer{flex-wrap:wrap}
 .legend i{flex:none}
 @media(max-width:940px){.tools{gap:12px}.tools .tag{display:none}.control .row:first-child{flex-wrap:wrap}.control output{max-width:none;padding-left:0}}
 @media(max-width:620px){nav{gap:10px}.tools{justify-content:space-between;width:100%}.tools a:first-of-type{display:inline}.tools{gap:6px}.cards{grid-template-columns:1fr}.card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px}.card small{grid-column:1}.card b{grid-column:2;grid-row:1/3;max-width:42vw;text-align:right}.control output{max-width:none}footer{gap:10px}}
+
+/* Learning guide follows the page language and preserves the current experiment. */
+.study-guide {display:none}
+html[lang="en"] .study-guide[lang="en"],
+html[lang="fr"] .study-guide[lang="fr"],
+html[lang="nl"] .study-guide[lang="nl"],
+html[lang="vi"] .study-guide[lang="vi"] {display:grid}
+.study-guide {grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 22px;
+  margin:18px 0;padding:15px 19px;border-left:3px solid #09776e;border-radius:4px 10px 10px 4px;
+  background:#e6f3f1;color:#193947;font-size:.925rem;line-height:1.47;overflow-wrap:anywhere}
+.study-guide dt {font-size:.875rem;line-height:1.35;color:#075e58;font-weight:700;margin:0 0 4px}
+.study-guide dd {margin:0}
+@media (max-width:970px){.study-guide {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.study-guide {grid-template-columns:minmax(0,1fr);gap:10px;padding:13px 15px}
+  .study-guide dt,.study-guide dd {display:inline}
+  .study-guide dt {margin-right:.45em}}
 </style>
 </head>
 <body>
 <header><nav class="wrap"><div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="1" y="1" width="40" height="40" rx="12" fill="#204860"/><path d="M7 29L15 17L23 24L34 11M7 35H35" stroke="#90ecd6" stroke-width="2.4" fill="none"/><circle cx="23" cy="24" r="3" fill="white"/><circle cx="34" cy="11" r="3" fill="#90ecd6"/></svg><div>Kim Phuc Tran<small>ENSAIT · Université de Lille · GEMTEX</small></div></div><div class="tools"><select id="lab-language" aria-label="Language"><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option><option lang="nl" value="nl">Nederlands</option><option lang="vi" value="vi">Tiếng Việt</option></select><span class="tag">RESEARCH LAB</span><a href="https://sites.google.com/view/kim-phuc-tran#h.sgnovtza0enc">All projects ↗</a><a href="https://github.com/kimphuctran/ai-supplier-choice">GitHub ↗</a></div></nav></header>
 <main class="wrap">
 <div class="kicker" id="area"></div><h1 id="question"></h1><p id="scenario"></p>
+<dl class="study-guide" lang="en">
+  <div><dt>Learning objective</dt><dd>Separate direct spending from lost tax and dividend income.</dd></div>
+  <div><dt>Purpose</dt><dd>Check whether the same price cuts fit the public budget under different ownership stakes.</dd></div>
+  <div><dt>Try it</dt><dd>Pin the first scenario. Lower the public equity share from 75% to 0%. Compare fiscal costs.</dd></div>
+  <div><dt>Why it matters</dt><dd>The six labs save the same amount, but a public shareholder also loses dividends.</dd></div>
+</dl>
+<dl class="study-guide" lang="fr">
+  <div><dt>Objectif pédagogique</dt><dd>Distinguer les dépenses directes des pertes de recettes fiscales et de dividendes.</dd></div>
+  <div><dt>But de l’expérience</dt><dd>Vérifier si les mêmes remises respectent le budget selon la part de capital détenue par l’État.</dd></div>
+  <div><dt>À vous de jouer</dt><dd>Épinglez le premier scénario. Ramenez la participation publique de 75 % à 0 % et comparez les coûts budgétaires.</dd></div>
+  <div><dt>Enjeu</dt><dd>Les six laboratoires économisent autant dans les deux cas, mais l’État actionnaire perd aussi des dividendes.</dd></div>
+</dl>
+<dl class="study-guide" lang="nl">
+  <div><dt>Leerdoel</dt><dd>Onderscheid directe uitgaven van gederfde belastinginkomsten en dividenden.</dd></div>
+  <div><dt>Doel van de proef</dt><dd>Ga na of dezelfde kortingen binnen het budget passen als het overheidsbelang verandert.</dd></div>
+  <div><dt>Probeer het zelf</dt><dd>Zet het eerste scenario vast. Verlaag het overheidsbelang van 75% naar 0% en vergelijk de totale begrotingskosten.</dd></div>
+  <div><dt>Waarom dit telt</dt><dd>De zes labs besparen evenveel, maar de overheid loopt als aandeelhouder ook dividend mis.</dd></div>
+</dl>
+<dl class="study-guide" lang="vi">
+  <div><dt>Mục tiêu học tập</dt><dd>Phân biệt khoản chi trực tiếp với phần hụt thu từ thuế và cổ tức.</dd></div>
+  <div><dt>Mục đích</dt><dd>Kiểm tra xem cùng một mức giảm giá có phù hợp với ngân sách khi tỷ lệ sở hữu nhà nước thay đổi.</dd></div>
+  <div><dt>Thử nghiệm</dt><dd>Ghim kịch bản đầu tiên. Giảm tỷ lệ vốn nhà nước từ 75% xuống 0% rồi so sánh tổng chi phí ngân sách.</dd></div>
+  <div><dt>Ý nghĩa</dt><dd>Sáu phòng thí nghiệm tiết kiệm như nhau trong hai kịch bản, nhưng Nhà nước còn mất cổ tức khi là cổ đông.</dd></div>
+</dl>
 <div class="toolbar"><div class="buttons" id="presets" role="group" aria-label="Scenarios"></div><div class="buttons"><button id="pin" class="strong">Pin comparison</button><button id="csv">Export CSV ↓</button><button id="json">Save JSON ↓</button></div></div>
 <div id="pinned" hidden></div>
 <div class="grid">

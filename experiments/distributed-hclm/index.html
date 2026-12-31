@@ -88,12 +88,52 @@ nav,footer{flex-wrap:wrap}
 .legend i{flex:none}
 @media(max-width:940px){.tools{gap:12px}.tools .tag{display:none}.control .row:first-child{flex-wrap:wrap}.control output{max-width:none;padding-left:0}}
 @media(max-width:620px){nav{gap:10px}.tools{justify-content:space-between;width:100%}.tools a:first-of-type{display:inline}.tools{gap:6px}.cards{grid-template-columns:1fr}.card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px}.card small{grid-column:1}.card b{grid-column:2;grid-row:1/3;max-width:42vw;text-align:right}.control output{max-width:none}footer{gap:10px}}
+
+/* Learning guide follows the page language and preserves the current experiment. */
+.study-guide {display:none}
+html[lang="en"] .study-guide[lang="en"],
+html[lang="fr"] .study-guide[lang="fr"],
+html[lang="nl"] .study-guide[lang="nl"],
+html[lang="vi"] .study-guide[lang="vi"] {display:grid}
+.study-guide {grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 22px;
+  margin:18px 0;padding:15px 19px;border-left:3px solid #09776e;border-radius:4px 10px 10px 4px;
+  background:#e6f3f1;color:#193947;font-size:.925rem;line-height:1.47;overflow-wrap:anywhere}
+.study-guide dt {font-size:.875rem;line-height:1.35;color:#075e58;font-weight:700;margin:0 0 4px}
+.study-guide dd {margin:0}
+@media (max-width:970px){.study-guide {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.study-guide {grid-template-columns:minmax(0,1fr);gap:10px;padding:13px 15px}
+  .study-guide dt,.study-guide dd {display:inline}
+  .study-guide dt {margin-right:.45em}}
 </style>
 </head>
 <body>
 <header><nav class="wrap"><div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="1" y="1" width="40" height="40" rx="12" fill="#204860"/><path d="M7 29L15 17L23 24L34 11M7 35H35" stroke="#90ecd6" stroke-width="2.4" fill="none"/><circle cx="23" cy="24" r="3" fill="white"/><circle cx="34" cy="11" r="3" fill="#90ecd6"/></svg><div>Kim Phuc Tran<small>ENSAIT · Université de Lille · GEMTEX</small></div></div><div class="tools"><select id="lab-language" aria-label="Language"><option lang="en" value="en">English</option><option lang="fr" value="fr">Français</option><option lang="nl" value="nl">Nederlands</option><option lang="vi" value="vi">Tiếng Việt</option></select><span class="tag">RESEARCH LAB</span><a href="https://sites.google.com/view/kim-phuc-tran#h.sgnovtza0enc">All projects ↗</a><a href="https://github.com/kimphuctran/ai-supplier-choice/tree/master/experiments/distributed-hclm">GitHub ↗</a></div></nav></header>
 <main class="wrap">
 <div class="kicker" id="area"></div><h1 id="question"></h1><p id="scenario"></p>
+<dl class="study-guide" lang="en">
+  <div><dt>Learning objective</dt><dd>Compare the worst-case net return from one data source with that from a pair.</dd></div>
+  <div><dt>Purpose</dt><dd>Decide whether to buy information before knowing the main cause of delays.</dd></div>
+  <div><dt>Try it</dt><dd>At a price of 5, compare the curves. Reduce the value of traffic reports in congestion from 14 to 3.</dd></div>
+  <div><dt>Why it matters</dt><dd>Two sources can cover different risks. Removing one source’s advantage tests why the pair pays.</dd></div>
+</dl>
+<dl class="study-guide" lang="fr">
+  <div><dt>Objectif pédagogique</dt><dd>Comparer le gain net dans le pire des cas avec une ou deux sources.</dd></div>
+  <div><dt>But de l’expérience</dt><dd>Décider quelles données acheter avant de connaître la cause principale des retards.</dd></div>
+  <div><dt>À vous de jouer</dt><dd>Au prix de 5, comparez les courbes. Ramenez de 14 à 3 la valeur des données de trafic en cas de congestion.</dd></div>
+  <div><dt>Enjeu</dt><dd>Chaque source peut couvrir un risque différent. Supprimer l’avantage de l’une révèle ce que leur complémentarité apporte.</dd></div>
+</dl>
+<dl class="study-guide" lang="nl">
+  <div><dt>Leerdoel</dt><dd>Vergelijk de netto-opbrengst in het ongunstigste geval voor één en twee bronnen.</dd></div>
+  <div><dt>Doel van de proef</dt><dd>Bepaal welke gegevens de aankoop waard zijn zolang de hoofdoorzaak van vertragingen onbekend is.</dd></div>
+  <div><dt>Probeer het zelf</dt><dd>Vergelijk de lijnen bij een prijs van 5. Verlaag de waarde van verkeersinformatie bij files van 14 naar 3.</dd></div>
+  <div><dt>Waarom dit telt</dt><dd>De bronnen kunnen verschillende risico’s afdekken. Zonder het voordeel van verkeersinformatie zie je wat de combinatie oplevert.</dd></div>
+</dl>
+<dl class="study-guide" lang="vi">
+  <div><dt>Mục tiêu học tập</dt><dd>So sánh lợi ích ròng trong tình huống bất lợi nhất khi dùng một nguồn hoặc cả hai nguồn dữ liệu.</dd></div>
+  <div><dt>Mục đích</dt><dd>Quyết định mua dữ liệu nào khi chưa biết nguyên nhân chính gây chậm trễ.</dd></div>
+  <div><dt>Thử nghiệm</dt><dd>Ở mức giá 5, so sánh hai đường. Giảm giá trị của tin giao thông khi tắc đường từ 14 xuống 3.</dd></div>
+  <div><dt>Ý nghĩa</dt><dd>Mỗi nguồn có thể bù đắp một rủi ro khác nhau. Bỏ lợi thế của một nguồn giúp nhận ra giá trị của việc kết hợp.</dd></div>
+</dl>
 <div class="toolbar"><div class="buttons" id="presets" role="group" aria-label="Scenarios"></div><div class="buttons"><button id="pin" class="strong">Pin comparison</button><button id="csv">Export CSV ↓</button><button id="json">Save JSON ↓</button></div></div>
 <div id="pinned" hidden></div>
 <div class="grid">
