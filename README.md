@@ -21,6 +21,8 @@ Kim Phuc Tran · **Under review**
 
 A project on responsible purchasing in the clothing industry began in **2020**. This study takes a procurement question into the market for AI services. What is a credible alternative worth when the buyer stays with the same supplier?
 
+My work on purchasing decisions during 2016–2023 led me to ask how much it costs to keep a second option open. In 2026–2027, I completed and shared this lab so readers can compare what the public programme pays with what the labs save at renewal. — Kim Phuc Tran
+
 ## A first experiment
 
 Compare the first two presets. Why do the labs get identical price cuts while the programme fits only one budget? Then find the highest affordable coverage in each case.
